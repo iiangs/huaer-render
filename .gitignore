@@ -1,61 +1,12 @@
-# Python虚拟环境
-rvc_env/
-venv/
-env/
-ENV/
-
-# Python缓存
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-
-# 训练相关文件
-RVC/weights/*.pth
-RVC/weights/*.index
-RVC/weights/*.pt
-RVC/weights/*.pkl
-RVC/datasets/
-RVC/audios/
-RVC/logs/*/checkpoints/
-RVC/logs/*.index
-
-# 但保留预训练模型目录
-!RVC/weights/.gitkeep
-
-# 配置文件(可能包含个人信息)
-RVC/configs/config.json
-
-# 测试和临时文件
-*.wav
-*.mp3
-*.flac
-*.ogg
-test_*.py
-
-# IDE配置
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# 系统文件
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# 构建输出
-dist/
-build/
-*.egg-info/
-
-# 日志文件
-*.log
-
-# 其他文件
-*.ckpt
-*.pth
-*.pt
-events.out.tfevents.*
+*
+!README.md
+!install_rvc.bat
+!start_rvc.bat
+!rvc_train_setup.py
+!fix_train_imports.py
+!RVC/
+!RVC/logs/
+!RVC/logs/mute/
+!RVC/logs/mute/**
+!RVC/train/
+!RVC/train/**

@@ -10,7 +10,7 @@ tags:
 - folk-music
 - chinese
 - huaer
-base_model: lj1995/VoiceConversionWebUI
+base_model: VoiceConversionWebUI
 pipeline_tag: audio-to-audio
 widget:
 - text: "示例：将任意歌声转换为花儿演唱风格"

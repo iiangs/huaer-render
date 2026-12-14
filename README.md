@@ -1,155 +1,173 @@
-# 花儿AI演唱模型 (Huaer AI Singer)
+---
+license: mit
+language:
+- zh
+- en
+tags:
+- rvc
+- voice-conversion
+- singing-voice
+- folk-music
+- chinese
+- huaer
+base_model: lj1995/VoiceConversionWebUI
+pipeline_tag: audio-to-audio
+widget:
+- text: "示例：将任意歌声转换为花儿演唱风格"
+---
 
-> 基于RVC的西北花儿演唱AI模型
+# Huaer AI Singer Model
 
-## 模型概述
+> A Northwest Chinese Hua'er singing AI model based on RVC
 
-本项目是一个基于RVC（Retrieval-based Voice Conversion）训练的西北花儿演唱AI模型。花儿是流行于中国西北地区（甘肃、青海、宁夏等地）的传统民歌形式，以其高亢嘹亮的演唱风格和独特的音调著称。
+## Model Overview
 
-### 模型文件
-- **模型名称**：huaer-render.pth
-- **模型格式**：PyTorch权重文件（.pth）
-- **模型大小**：55MB
-- **基础架构**：RVC v2
-- **采样率**：40kHz
+This project is a Northwest Chinese Hua'er singing AI model trained on RVC (Retrieval-based Voice Conversion). Hua'er is a traditional folk song form popular in Northwest China (Gansu, Qinghai, Ningxia, etc.), known for its high-pitched, powerful singing style and distinctive melodies.
 
-### 关键特性
-- 基于真实西北花儿演唱数据训练
-- 声音克隆与转换
-- 支持实时推理
-- 开源可复现
+### Model Files
+
+- **Model Name**: `huaer-render.pth`
+- **Model Format**: PyTorch weight file (`.pth`)
+- **Model Size**: 55 MB
+- **Base Architecture**: RVC v2
+- **Sample Rate**: 40 kHz
+
+### Key Features
+
+- Trained on authentic Northwest Hua'er singing data
+- Voice cloning and conversion
+- Real-time inference support
+- Open-source and reproducible
 
 ---
 
-## 模型介绍
+## Model Introduction
 
-### 什么是花儿？
+### What Is Hua'er?
 
-花儿是中国西北地区的传统民歌形式，具有以下特点：
-- **音域宽广**：从小字组c到小字三组e，音域可达两个八度以上
-- **音调高亢**：演唱时多用高音区，富有穿透力
-- **地域特色**：分为河州花儿、洮岷花儿、宁夏花儿等多个流派
-- **情感表达**：涵盖多种主题
+Hua'er is a traditional folk song form of Northwest China with the following characteristics:
 
-### 技术架构
+- **Wide vocal range**: From C3 to E5, spanning more than two octaves
+- **High-pitched vocals**: Often sung in the upper register with strong penetration
+- **Regional variations**: Includes Hezhou Hua'er, Taomin Hua'er, Ningxia Hua'er, and other schools
+- **Rich emotional expression**: Covers a wide range of themes
 
-本项目基于RVC（Retrieval-based Voice Conversion）技术：
-- **特征提取**：HuBERT + RMVPE（音高）
-- **声学模型**：基于HiFi-GAN的生成器
-- **检索增强**：FAISS索引加速
-- **训练框架**：PyTorch
+### Technical Architecture
 
-### 模型训练详情
+This project is built on RVC (Retrieval-based Voice Conversion):
 
-| 参数 | 值 |
-|------|-----|
-| 训练数据 | 414首西北花儿 |
-| 训练轮数 | 20 epochs |
-| 采样率 | 40000 Hz |
-| 批次大小 | 4 |
-| 音高提取 | RMVPE |
-| 模型版本 | v2 |
-| 显卡要求 | NVIDIA GPU（建议6GB+显存） |
+- **Feature extraction**: HuBERT + RMVPE (pitch)
+- **Acoustic model**: HiFi-GAN-based generator
+- **Retrieval enhancement**: FAISS index acceleration
+- **Training framework**: PyTorch
 
-### 模型效果评估
+### Model Training Details
 
-根据实际测试结果：
+| Parameter | Value |
+| --- | --- |
+| Training data | 414 Northwest Hua'er songs |
+| Training epochs | 20 epochs |
+| Sample rate | 40,000 Hz |
+| Batch size | 4 |
+| Pitch extraction | RMVPE |
+| Model version | v2 |
+| GPU requirement | NVIDIA GPU (6 GB+ VRAM recommended) |
 
-| 音域 | 效果评级 | 说明 |
-|------|---------|------|
-| **高音区** | ⚠️ 较差 | 高音部分表现不佳，存在失真和走音现象 |
-| **中音区** | ⚠️ 一般 | 中音部分表现较差，音色还原度不足 |
+### Model Performance Evaluation
 
+Based on actual testing:
 
-**已知问题**：
-- 高音区音准不稳定，容易走音
-- 训练轮数不足（仅20轮），模型未充分收敛
-- 建议后续训练增加到100-200轮以提升效果
+| Vocal Range | Rating | Description |
+| --- | --- | --- |
+| **High register** | ⚠️ Poor | Notable distortion and pitch instability in high notes |
+| **Mid register** | ⚠️ Average | Mediocre performance; timbre reproduction is insufficient |
+
+**Known Issues**:
+
+- Unstable pitch in the high register, prone to off-key singing
+- Insufficient training epochs (only 20); the model has not fully converged
+- Recommended future training: increase to 100–200 epochs for improved performance
 
 ---
 
-## 快速开始
+## Quick Start
 
-### 方法1：自动安装（推荐）
-双击运行 `install_rvc.bat`
+### Method 1: Automatic Installation (Recommended)
 
-### 方法2：手动安装
-```bash
-# 创建虚拟环境
+Double-click to run `install_rvc.bat`
+
+### Method 2: Manual Installation
+
+```
+# Create virtual environment
 python -m venv rvc_env
 rvc_env\Scripts\activate
 
-# 安装PyTorch（CUDA版本）
+# Install PyTorch (CUDA version)
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 
-# 安装RVC核心依赖
+# Install core RVC dependencies
 pip install fairseq faiss-cpu gradio flask flask_cors scipy matplotlib tensorboard
 pip install librosa==0.9.2 numba pyworld praat-parselmouth ffmpeg-python
 pip install edge-tts omegaconf pynvml onnxruntime-gpu crepe unidecode anyascii
 pip install eng_to_ipa inflect cn2an jieba langdetect pyOpenSSL tqdm psutil
 
-# 克隆RVC
+# Clone RVC
 git clone https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI.git RVC
 ```
 
-## 模型推理
+## Model Inference
 
-### 前置要求
+### Prerequisites
 
-1. **下载预训练模型**（训练自己的模型需要，推理不需要）
-   
-   下载以下文件到 `RVC/assets/pretrained_v2/` 目录：
-   - [f0G40k.pth](https://huggingface.co/lj1995/VoiceConversionWebUI/blob/main/f0G40k.pth) - 生成器预训练模型
-   - [f0D40k.pth](https://huggingface.co/lj1995/VoiceConversionWebUI/blob/main/f0D40k.pth) - 判别器预训练模型
+1. **Download pretrained models** (required for training your own model; not needed for inference)  
+Download the following files to the `RVC/assets/pretrained_v2/` directory:
+   - [f0G40k.pth](https://huggingface.co/lj1995/VoiceConversionWebUI/blob/main/f0G40k.pth) — generator pretrained model
+   - [f0D40k.pth](https://huggingface.co/lj1995/VoiceConversionWebUI/blob/main/f0D40k.pth) — discriminator pretrained model
+2. **Trained model**  
+This project includes the trained `huaer-render.pth` model, located in the `RVC/assets/weights/` directory, ready for direct use.
 
-2. **已训练模型**
-   
-   本项目已包含训练好的 `huaer-render.pth` 模型，位于 `RVC/assets/weights/` 目录，可直接使用。
+### Inference Steps
 
-### 推理步骤
+1. **Launch the WebUI**
 
-1. **启动WebUI**
-   ```bash
-   # 方法1：快速启动
-   .\start_rvc.bat
-   
-   # 方法2：手动启动
-   cd RVC
-   call ..\rvc_env\Scripts\activate
-   python webui.py
-   ```
-   
-   浏览器打开：http://localhost:7865
+```
+# Method 1: Quick launch
+.\start_rvc.bat
 
-2. **加载模型**
-   - 在"模型推理"标签页中
-   - 点击"刷新音色列表"
-   - 选择 `huaer-render.pth` 模型
+# Method 2: Manual launch
+cd RVC
+call ..\rvc_env\Scripts\activate
+python webui.py
+```
 
-3. **上传音频**
-   - 支持拖拽或点击上传
-   - 建议使用WAV格式，44100Hz采样率
-   - 音频时长建议3-10分钟
+Open in browser: [http://localhost:7865](http://localhost:7865)
+2. **Load the model**
+   - On the "Model Inference" tab
+   - Click "Refresh Voice List"
+   - Select the `huaer-render.pth` model
+3. **Upload audio**
+   - Drag and drop or click to upload
+   - WAV format recommended, 44,100 Hz sample rate
+   - Recommended duration: 3–10 minutes
+4. **Adjust parameters (Hua'er optimization suggestions)**
+   - **Pitch shift**:
+     - Male → Female: +12 semitones
+     - Female → Male: −12 semitones
+     - Hua'er high-note compensation: fine-tune ±1–2 semitones as needed
+   - **Pitch extraction algorithm**: RMVPE or Crepe recommended
+   - **Retrieval feature ratio**: 0.75 (default)
+   - **Filter envelope**: 0.3–0.5 (preserve high frequencies)
+   - **Protect unvoiced consonants**: 0.33
+5. **Start conversion**
+   - Click the "Convert" button
+   - Wait for processing to complete
+   - Download the output audio
 
-4. **调整参数**（花儿优化建议）
-   - **变调**：
-     - 男声→女声：+12 半音
-     - 女声→男声：-12 半音
-     - 花儿高音补偿：可微调 ±1-2 半音
-   - **音高提取算法**：推荐使用 RMVPE 或 Crepe
-   - **检索特征占比**：0.75（默认值）
-   - **滤波器包络**：0.3-0.5（保留高频）
-   - **保护清辅音**：0.33
+### Inference Example
 
-5. **开始转换**
-   - 点击"转换"按钮
-   - 等待处理完成
-   - 下载输出音频
-
-### 推理示例
-
-```bash
-# 使用命令行推理（可选）
+```
+# Command-line inference (optional)
 cd RVC
 call ..\rvc_env\Scripts\activate
 python infer/cli.py --model huaer-render.pth --input input.wav --output output.wav
@@ -157,128 +175,128 @@ python infer/cli.py --model huaer-render.pth --input input.wav --output output.w
 
 ---
 
-## 模型训练
+## Model Training
 
-### 训练数据准备
+### Training Data Preparation
 
-#### 数据集要求
+#### Dataset Requirements
 
-1. **音频质量**：
-   - 时长：建议5-15分钟纯净人声
-   - 格式：WAV, 44100Hz, 16bit
-   - 去除伴奏、杂音、掌声等
+1. **Audio quality**:
+   - Duration: 5–15 minutes of clean vocals recommended
+   - Format: WAV, 44,100 Hz, 16-bit
+   - Remove accompaniment, noise, applause, etc.
+2. **Hua'er-specific features**:
+   - Preserve the authenticity of high notes
+   - Collect samples across multiple Hua'er modes (e.g., Hezhou Hua'er, Taomin Hua'er)
+   - Include a range of emotions (cheerful, sorrowful)
+3. **Training data for this run**:
+   - Data volume: 414 Northwest Hua'er singing audio files
+   - Processing: denoising, vocal separation, slicing and normalization
 
-2. **花儿特色**：
-   - 保留高音部分的真实性
-   - 收集多种花儿调式样本（如：河州花儿、洮岷花儿）
-   - 建议包含不同情感表达（欢快、忧伤）
+### Recommended Training Parameters
 
-3. **本次训练数据**：
-   - 数据量：414首西北花儿演唱音频
-   - 数据处理：降噪、人声分离、切片归一化
-
-### 训练参数建议
-
-#### 一键训练模式
-```
-实验名称: huaer_render_v1
-目标采样率: 44100Hz
-版本: v2（推荐）
-每张显卡的总线程数: 4-8（根据你的GPU调整）
-保存频率: 10 epochs
-总训练轮数: 100-200
-```
-
-#### 分步训练模式
-1. **步骤1 - 数据处理**
-   - 选择数据集文件夹
-   - 勾选"是否算法自动对齐音频"（避免时间不同步）
-   
-2. **步骤2 - 特征提取**
-   - 音高提取算法：crepe（推荐）或 pm
-   - 模型版本：v2
-   
-3. **步骤3 - 训练**
-   - 保存每个 N 轮：5-10
-   - 训练总轮数：100-200
-   - 批次大小：6-16（根据显存调整）
-   
-4. **步骤4 - 索引提取**
-   - 必须执行，提升推理质量
-
-### 推理参数（花儿特别优化）
+#### One-Click Training Mode
 
 ```
-音高设置：
-- 男→女：+12 半音
-- 女→男：-12 半音
-- 花儿高音特色：可微调 ±1-2 半音
-
-滤波器包络：
-- 花儿高音：0.3-0.5（保留高频）
-
-响度因子：0.4-0.6
-保护清辅音和呼吸声：0.33
+Experiment name: huaer_render_v1
+Target sample rate: 44100 Hz
+Version: v2 (recommended)
+Total threads per GPU: 4–8 (adjust based on your GPU)
+Save frequency: every 10 epochs
+Total training epochs: 100–200
 ```
 
-## 目录结构
+#### Step-by-Step Training Mode
+
+1. **Step 1 — Data processing**
+   - Select the dataset folder
+   - Check "Automatically align audio by algorithm" (to avoid time desynchronization)
+2. **Step 2 — Feature extraction**
+   - Pitch extraction algorithm: crepe (recommended) or pm
+   - Model version: v2
+3. **Step 3 — Training**
+   - Save every N epochs: 5–10
+   - Total training epochs: 100–200
+   - Batch size: 6–16 (adjust based on VRAM)
+4. **Step 4 — Index extraction**
+   - Must be performed to improve inference quality
+
+### Inference Parameters (Hua'er-Specific Optimization)
+
+```
+Pitch settings:
+- Male → Female: +12 semitones
+- Female → Male: −12 semitones
+- Hua'er high-note character: fine-tune ±1–2 semitones
+
+Filter envelope:
+- Hua'er high notes: 0.3–0.5 (preserve high frequencies)
+
+Loudness factor: 0.4–0.6
+Protect unvoiced consonants and breath sounds: 0.33
+```
+
+## Directory Structure
+
 ```
 AIHuaer/
-├── README.md                # 项目说明
-├── install_rvc.bat          # 自动安装脚本
-├── start_rvc.bat            # 快速启动
-├── rvc_train_setup.py       # Python安装脚本
-├── .gitignore               # Git忽略配置
-├── RVC/                     # RVC主程序
-│   ├── webui.py            # WebUI启动文件
+├── README.md                 # Project documentation
+├── install_rvc.bat           # Automatic installation script
+├── start_rvc.bat             # Quick launch script
+├── rvc_train_setup.py        # Python installation script
+├── .gitignore                # Git ignore configuration
+├── RVC/                      # Main RVC program
+│   ├── webui.py              # WebUI entry point
 │   ├── assets/
-│   │   ├── weights/        # 模型存放
-│   │   │   └── huaer-render.pth  # 已训练的花儿AI模型
-│   │   ├── pretrained_v2/  # 预训练模型
-│   │   ├── hubert_base/    # HuBERT模型
-│   │   └── rmvpe/          # RMVPE模型
-│   ├── logs/               # 训练日志
-│   │   └── huaer-render/ # 花儿AI训练日志
-│   ├── datasets/           # 训练数据（已忽略）
-│   └── audios/             # 测试音频（已忽略）
-└── rvc_env/                # 虚拟环境（已忽略）
+│   │   ├── weights/          # Model storage
+│   │   │   └── huaer-render.pth  # Trained Hua'er AI model
+│   │   ├── pretrained_v2/    # Pretrained models
+│   │   ├── hubert_base/       # HuBERT model
+│   │   └── rmvpe/            # RMVPE model
+│   ├── logs/                 # Training logs
+│   │   └── huaer-render/     # Hua'er training logs
+│   ├── datasets/             # Training data (ignored)
+│   └── audios/               # Test audio (ignored)
+└── rvc_env/                  # Virtual environment (ignored)
 ```
 
-## GPU显存要求
+## GPU VRAM Requirements
 
 ```
-数据时长    最小显存    推荐显存
-5分钟       4GB         6GB
-10分钟      6GB         8GB
-15分钟+     8GB         10GB+
+Data Duration    Minimum VRAM    Recommended VRAM
+5 minutes        4 GB            6 GB
+10 minutes       6 GB            8 GB
+15 minutes+     8 GB            10 GB+
 ```
 
-## 许可证
+## License
 
-本项目基于 RVC (Retrieval-based-Voice-Conversion) 开源项目，遵循 MIT 协议。
+This project is based on the RVC (Retrieval-based Voice Conversion) open-source project and is licensed under the MIT License.
 
-使用本软件训练和导出的声音，使用者需自行承担责任。
+Users are solely responsible for the use of voices trained and exported with this software.
 
 ---
 
-## 有GPU加速提示
-检测命令：`nvidia-smi`
-如果显示GPU信息，说明CUDA已安装，训练时将自动使用GPU加速。
+## GPU Acceleration Check
 
-## 开始使用
+Detection command: `nvidia-smi`
 
-### 使用已训练好的花儿AI模型
+If GPU information is displayed, CUDA is installed and GPU acceleration will be used automatically during training.
 
-```bash
-# 方法1：快速启动
+## Getting Started
+
+### Using the Trained Hua'er AI Model
+
+```
+# Method 1: Quick launch
 .\start_rvc.bat
 
-# 方法2：手动启动
+# Method 2: Manual launch
 cd RVC
 call ..\rvc_env\Scripts\activate
 python webui.py
 ```
 
-浏览器打开：http://localhost:7865
+Open [http://localhost:7865](http://localhost:7865) in your browser.
 
-在WebUI中选择 `huaer-render.pth` 模型即可开始推理。
+Select the `huaer-render.pth` model in the WebUI to begin inference.
